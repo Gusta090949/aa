@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Nutri4Kids — Lancheiras saudáveis em Uberlândia</title>
+<meta name="description" content="Lancheiras nutritivas e saborosas para crianças em Uberlândia. Cardápio semanal, salgados, bolos e kits festa. Peça pelo WhatsApp." />
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+<!-- ÁRVORE QUE CRESCE (canto) -->
+<div class="tree-grow" aria-hidden="true">
+  <svg viewBox="0 0 120 160" xmlns="http://www.w3.org/2000/svg">
+    <ellipse class="tg-soil" cx="60" cy="150" rx="46" ry="9"/>
+    <g class="tg-sprout">
+      <path d="M60 150 L60 132" />
+      <path class="tg-leaf-s" d="M60 138 q-12 -6 -16 -16 q12 0 16 10" />
+      <path class="tg-leaf-s" d="M60 134 q12 -6 16 -16 q-12 0 -16 10" />
+    </g>
+    <g class="tg-tree">
+      <path class="tg-trunk" d="M60 150 L60 86" />
+      <path class="tg-branch" d="M60 104 L42 88" />
+      <path class="tg-branch" d="M60 96 L78 80" />     
+      <path class="tg-branch" d="M60 110 L74 98" />
+      <circle class="tg-crown" cx="60" cy="62" r="26"/>
+      <circle class="tg-crown" cx="40" cy="74" r="18"/>
+      <circle class="tg-crown" cx="82" cy="74" r="18"/>
+      <circle class="tg-crown" cx="60" cy="44" r="20"/>
+      <circle class="tg-fruit" cx="48" cy="60" r="3.4"/>
+      <circle class="tg-fruit" cx="72" cy="66" r="3.4"/>
+      <circle class="tg-fruit" cx="62" cy="50" r="3.4"/>
+    </g>
+  </svg>
+</div>
+
+<!-- HEADER -->
+<header class="nav">
+  <div class="container nav__inner">
+    <a href="#" class="nav__logo">
+      <img src="images/logo.jpg" alt="Nutri4Kids" />
+    </a>
+    <nav class="nav__tabs" id="navTabs">
+      <button class="nav__tab is-active" onclick="scrollToSection('hero')">Início</button>
+      <button class="nav__tab" onclick="scrollToSection('sobre')">Sobre</button>
+      <button class="nav__tab" onclick="scrollToSection('historia')">Nossa História</button>
+      <button class="nav__tab" onclick="scrollToSection('cardapio')">Cardápio</button>
+      <button class="nav__tab" onclick="scrollToSection('semana')">Semana</button>
+      <button class="nav__tab" onclick="scrollToSection('contato')">Contato</button>
+    </nav>
+    <button class="nav__hamburger" id="hamburger" onclick="toggleMobileMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+    <button class="btn btn--primary btn--pill nav__cta" onclick="sendWhatsApp()">
+      🛒 Pedido <span id="navCount" class="badge hidden">0</span>
+    </button>
+  </div>
+  <div class="nav-progress" id="navProgress"></div>
+  <div class="mobile-menu hidden" id="mobileMenu">
+    <button onclick="scrollToSection('hero'); toggleMobileMenu()">Início</button>
+    <button onclick="scrollToSection('sobre'); toggleMobileMenu()">Sobre</button>
+    <button onclick="scrollToSection('historia'); toggleMobileMenu()">Nossa História</button>
+    <button onclick="scrollToSection('cardapio'); toggleMobileMenu()">Cardápio</button>
+    <button onclick="scrollToSection('semana'); toggleMobileMenu()">Semana</button>
+    <button onclick="scrollToSection('contato'); toggleMobileMenu()">Contato</button>
+  </div>
+</header>
+
+<!-- CONTEÚDO PRINCIPAL -->
+<main>
+  <!-- SEÇÃO HERO -->
+  <section class="container hero" id="hero">
+    <div class="carousel" id="carousel">
+      <div class="carousel__track">
+        <div class="slide" style="background-image:url('images/pizza.jpg')">
+          <div class="slide__overlay"></div>
+          <div class="slide__content">
+            <span class="tag tag--orange">RECEITAS AUTORALES</span>
+            <h1>Comida de verdade,<br><span class="text-orange">do jeito que criança ama.</span></h1>
+            <p>Lanches coloridos com ingredientes naturais, recheios caseiros e zero conservantes.</p>
+            <div class="hero__actions">
+              <button class="btn btn--primary btn--pill" onclick="scrollToSection('cardapio')">Ver cardápio</button>
+              <button class="btn btn--ghost btn--pill" onclick="sendWhatsApp()">📞 Fazer pedido</button>
+            </div>
+          </div>
+        </div>
+        <div class="slide" style="background-image:url('images/empada.jpg')">
+          <div class="slide__overlay"></div>
+          <div class="slide__content">
+            <span class="tag tag--orange">CARDÁPIO SEMANAL</span>
+            <h1>Toda semana,<br><span class="text-orange">um cardápio novo.</span></h1>
+            <p>Variedade nutricional planejada por especialistas para o lanche da escola.</p>
+            <div class="hero__actions">
+              <button class="btn btn--primary btn--pill" onclick="scrollToSection('semana')">Ver semana</button>
+              <button class="btn btn--ghost btn--pill" onclick="sendWhatsApp()">📞 Fazer pedido</button>
+            </div>
+          </div>
+        </div>
+        <div class="slide" style="background-image:url('images/kit.jpg')">
+          <div class="slide__overlay"></div>
+          <div class="slide__content">
+            <span class="tag tag--orange">FESTAS &amp; EVENTOS</span>
+            <h1>Kits festa que<br><span class="text-orange">encantam a criançada.</span></h1>
+            <p>Biscoitos para decorar, doces saudáveis e embalagens lindas para o seu evento.</p>
+            <div class="hero__actions">
+              <button class="btn btn--primary btn--pill" onclick="scrollToSection('cardapio')">Ver cardápio</button>
+              <button class="btn btn--ghost btn--pill" onclick="sendWhatsApp()">📞 Fazer pedido</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel__btn carousel__btn--prev" onclick="prevSlide()">‹</button>
+      <button class="carousel__btn carousel__btn--next" onclick="nextSlide()">›</button>
+      <div class="carousel__dots" id="dots"></div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO SOBRE -->
+  <section class="container section" id="sobre">
+    <p class="eyebrow">SOBRE NÓS</p>
+    <h2>Nutrindo o futuro das crianças de <span class="text-green">Uberlândia</span>.</h2>
+    <div class="grid-3">
+      <div class="card-soft">
+        <h3>Ingredientes naturais</h3>
+        <p>Sem corantes artificiais, conservantes ou açúcar refinado em excesso.</p>
+      </div>
+      <div class="card-soft">
+        <h3>Cardápio com nutricionista</h3>
+        <p>Variedade equilibrada planejada para o crescimento saudável.</p>
+      </div>
+      <div class="card-soft">
+        <h3>Entrega com sorriso</h3>
+        <p>Lancheiras prontas e entregues na escola ou em casa, todos os dias.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO NOSSA HISTÓRIA -->
+  <section class="section section--white" id="historia">
+    <div class="container">
+      <p class="eyebrow">NOSSA HISTÓRIA</p>
+      <h2>De uma cozinha de mãe para as <span class="text-green">lancheiras de Uberlândia</span>.</h2>
+      <div class="historia-layout">
+        <div class="historia-texto">
+          <p class="historia-intro">A Nutri4Kids nasceu de uma preocupação real: oferecer às crianças uma alimentação gostosa, colorida e verdadeiramente nutritiva — sem abrir mão do sabor que faz os pequenos pedirem mais.</p>
+          <p>Tudo começou em 2017, quando nossa fundadora, apaixonada por nutrição infantil e mãe de dois filhos, percebeu que era difícil encontrar lanches saudáveis que as crianças realmente quisessem comer. A solução veio da própria cozinha: receitas criativas, ingredientes frescos do mercado local e muito carinho em cada preparo.</p>
+          <p>O que era um projeto caseiro para as amigas da escola logo se transformou em uma marca querida pelas famílias de Uberlândia. Hoje atendemos centenas de crianças toda semana, com entrega na escola ou em casa, um cardápio que muda semanalmente e o cuidado de sempre.</p>
+          <blockquote class="historia-quote">
+            "Acreditamos que comer bem na infância é o começo de uma vida mais saudável e feliz. Por isso, cada lanche é feito com o mesmo carinho de uma mãe que prepara o almoço em casa."
+            <cite>— Fundadora, Luciana Castro Costa</cite>
+          </blockquote>
+        </div>
+        
+        <div class="historia-timeline">
+          <div class="timeline-item">
+            <div class="timeline-ano"></div>
+            <div class="timeline-conteudo">
+              <h4>Techers</h4>
+              <p>Aqui na TECHERS temos uma lanchonete e os produtos da Nutri4kids são nossas opções saudáveis e ao mesmo tempo muito gostosas. Os alunos amam!
+                Danielle - Diretora TECHERS.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-ano"></div>
+            <div class="timeline-conteudo">
+              <h4>Depoimento Ana Carolina</h4>
+              <p>Como mãe do Gabriel, sou muito grata por todo o cuidado com a alimentação dele. Além de receber refeições saudáveis, variadas e preparadas com muito carinho, ele adora a comida e os lanchinhos. Percebi também uma melhora significativa no funcionamento do intestino dele depois que passou a consumir os lanches da manhã e da tarde, o que era uma dificuldade que enfrentávamos. Saber que ele está sendo bem alimentado e recebendo uma nutrição de qualidade me traz muita tranquilidade. Esse trabalho faz toda a diferença na saúde, no desenvolvimento e no bem-estar das nossas crianças.</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-ano">2017</div>
+            <div class="timeline-conteudo">
+              <h4>O inicio</h4>
+              <p>Quando a os alimentos começaram a ser vendidos para o publico com poucas vendas</p>
+            </div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-ano">Hoje</div>
+            <div class="timeline-conteudo">
+              <h4>Amor em cada lanche</h4>
+              <p>Centenas de lancheiras entregues toda semana para famílias de toda Uberlândia.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="historia-valores">
+        <div class="valor-item">
+          <span class="valor-icone">🌱</span>
+          <h4>Naturalidade</h4>
+          <p>Ingredientes frescos e sem conservantes artificiais.</p>
+        </div>
+        <div class="valor-item">
+          <span class="valor-icone">💛</span>
+          <h4>Afeto</h4>
+          <p>Cada receita é feita com o cuidado de quem ama crianças.</p>
+        </div>
+        <div class="valor-item">
+          <span class="valor-icone">🎨</span>
+          <h4>Criatividade</h4>
+          <p>Lanches coloridos e divertidos que encantam os pequenos.</p>
+        </div>
+        <div class="valor-item">
+          <span class="valor-icone">📍</span>
+          <h4>Local</h4>
+          <p>Feito em Uberlândia, para as famílias de Uberlândia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO CARDÁPIO -->
+  <section class="section section--white" id="cardapio">
+    <div class="container">
+      <p class="eyebrow">CARDÁPIO</p>
+      <h2>Escolha, monte e peça pelo <span class="text-green">WhatsApp</span>.</h2>
+      <p class="lead">Clique em + para montar seu pedido. Ao final, enviamos a lista pronta para o nosso WhatsApp.</p>
+      <div id="products" class="grid-3 products"></div>
+      <div id="cartBar" class="cart-bar hidden">
+        <div>
+          <small id="cartCount">0 itens</small>
+          <div id="cartTotal" class="cart-bar__total">R$ 0,00</div>
+        </div>
+        <button class="btn btn--primary btn--pill" onclick="sendWhatsApp()">📩 Enviar pelo WhatsApp</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEÇÃO SEMANA -->
+  <section class="container section" id="semana">
+    <p class="eyebrow">CARDÁPIO DA SEMANA</p>
+    <h2>Um lanche diferente <span class="text-green">a cada dia</span>.</h2>
+    <div id="week" class="grid-5"></div>
+  </section>
+
+  <!-- SEÇÃO CONTATO + FOOTER -->
+  <section class="section section--green" id="contato">
+    <div class="container grid-2">
+      <div>
+        <p class="eyebrow eyebrow--light">CONTATO</p>
+        <h2 class="white">Peça já o lanche da semana.</h2>
+        <p class="white-soft">Atendemos toda Uberlândia com entrega rápida. Fale com a gente pelo WhatsApp e monte seu pedido agora.</p>
+        <ul class="contact-list">
+          <li>📞 <a href="https://wa.me/5534993340676" target="_blank" rel="noreferrer">(34) 99334-0676</a></li>
+          <li>📷 <a href="https://instagram.com/nutri4kidslancheiras" target="_blank" rel="noreferrer">@nutri4kidslancheiras</a></li>
+          <li>📍 Uberlândia — MG</li>
+        </ul>
+      </div>
+      <div class="card-cta">
+        <h3>Pedido rápido</h3>
+        <p>Já escolheu o que quer? Envie sua mensagem direto pelo WhatsApp e a gente confirma tudo por lá.</p>
+        <button class="btn btn--primary btn--pill btn--block" onclick="sendWhatsApp()">📩 Abrir WhatsApp</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <img src="images/logo.jpg" alt="Nutri4Kids" />
+      <span>© <span id="year"></span> Nutri4Kids · Nutrindo o futuro</span>
+    </div>
+    <span>Uberlândia — MG · (34)  99334-0676</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
